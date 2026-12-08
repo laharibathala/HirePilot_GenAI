@@ -8,7 +8,7 @@ Built using **Python, Streamlit, LangChain, LangGraph, Groq LLM, and Retrieval-A
 
 ## 🌐 Live Demo
 
-🚀 **Live Application:** [Open HirePilot AI](PASTE_YOUR_STREAMLIT_DEPLOYMENT_URL_HERE)
+🚀 **Live Application:** [Open HirePilot AI](https://your-app-name.streamlit.app)
 
 📂 **GitHub Repository:** [HirePilot_GenAI](https://github.com/laharibathala/HirePilot_GenAI
 
