@@ -1,26 +1,23 @@
 
+import os
 from langchain_chroma import Chroma
 
 from rag.document_loader import load_and_split_documents
 from rag.embeddings import get_embeddings
 
 
-# Persistent database location
 CHROMA_DB_PATH = "data/chroma_db"
-
 COLLECTION_NAME = "hirepilot_career_knowledge"
 
 
 def create_vector_store():
 
-    """
-    Load documents, generate embeddings,
-    and store them in ChromaDB.
-    """
-
     print("Loading career knowledge documents...")
 
     documents = load_and_split_documents()
+
+    if not documents:
+        raise ValueError("No career knowledge documents found.")
 
     print("Loading embedding model...")
 
@@ -35,8 +32,6 @@ def create_vector_store():
         persist_directory=CHROMA_DB_PATH
     )
 
-    print("Documents successfully stored in ChromaDB!")
-
     print(f"Total chunks stored: {len(documents)}")
 
     return vector_store
@@ -44,16 +39,26 @@ def create_vector_store():
 
 def get_vector_store():
 
-    """
-    Connect to the existing persistent ChromaDB.
-    """
-
     embeddings = get_embeddings()
 
+    os.makedirs(CHROMA_DB_PATH, exist_ok=True)
+
+    # Connect to existing database
     vector_store = Chroma(
         collection_name=COLLECTION_NAME,
         embedding_function=embeddings,
         persist_directory=CHROMA_DB_PATH
     )
+
+    # Check whether collection contains documents
+    if vector_store._collection.count() == 0:
+
+        print("ChromaDB is empty. Creating vector database...")
+
+        vector_store = create_vector_store()
+
+    else:
+
+        print("Existing ChromaDB database found.")
 
     return vector_store
